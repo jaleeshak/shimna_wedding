@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save the Date - Shimna & Ronak</title>
+    <meta name="description" content="Together with our families, we warmly invite you to celebrate the wedding of Shimna & Ronak on Sunday, August 30.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Flower Petals / Hearts Canvas -->
+    <canvas id="animation-canvas"></canvas>
+
+    <!-- Background Music Audio -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <button id="music-btn" class="music-toggle" aria-label="Toggle background music">
+        <span class="music-icon play">
+            <!-- SVG Play Icon -->
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+        </span>
+        <span class="music-icon pause" style="display: none;">
+            <!-- SVG Pause Icon -->
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+        </span>
+    </button>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-subtitle">SAVE THE DATE</span>
+            <h1 class="couple-names">Shimna <span class="heart-pulse">❤️</span> Ronak</h1>
+            <p class="hero-invitation">Together with our families, we warmly invite you to celebrate our wedding.</p>
+            <div class="hero-date-box">
+                <div class="hero-date">Sunday, August 30</div>
+                <div class="hero-time">10:30 AM – 11:30 AM</div>
+            </div>
+            <a href="#countdown-section" class="scroll-btn" id="scroll-btn">
+                <span>View Details</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main>
+        <!-- Countdown Section -->
+        <section id="countdown-section" class="countdown-section section-padding">
+            <div class="container">
+                <h2 class="section-title">Our Big Day Begins In</h2>
+                <div class="countdown-container glass-card">
+                    <div class="countdown-item">
+                        <span id="days" class="countdown-number">00</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours" class="countdown-number">00</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes" class="countdown-number">00</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds" class="countdown-number">00</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Story Timeline Section -->
+        <section class="timeline-section section-padding">
+            <div class="container">
+                <h2 class="section-title">Our Journey</h2>
+                <div class="timeline">
+                    <!-- Engagement -->
+                    <div class="timeline-item left-item">
+                        <div class="timeline-img">💍</div>
+                        <div class="timeline-content glass-card">
+                            <h3>Engagement</h3>
+                            <span class="timeline-date">June 28</span>
+                            <p>We officially promised to share our tomorrows together. Hand in hand, our beautiful journey began.</p>
+                        </div>
+                    </div>
+                    <!-- Wedding -->
+                    <div class="timeline-item right-item">
+                        <div class="timeline-img">👰🤵</div>
+                        <div class="timeline-content glass-card">
+                            <h3>Wedding Day</h3>
+                            <span class="timeline-date">August 30</span>
+                            <p>The day we say "I Do" and start our forever together. We can't wait to celebrate this special day with you!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section class="gallery-section section-padding">
+            <div class="container">
+                <h2 class="section-title">Gallery</h2>
+                
+                <!-- Main Featured Slideshow Card -->
+                <div class="gallery-featured-card glass-card">
+                    <div class="slideshow-wrapper">
+                        <div class="slide active">
+                            <img src="assets/images/photo1.jpg" alt="Shimna & Ronak Featured" class="featured-img" loading="lazy">
+                        </div>
+                        <div class="slide">
+                            <img src="assets/images/photo2.jpg" alt="Shimna & Ronak 2" class="featured-img" loading="lazy">
+                        </div>
+                        <div class="slide">
+                            <img src="assets/images/photo3.jpg" alt="Shimna & Ronak 3" class="featured-img" loading="lazy">
+                        </div>
+                        <div class="slide">
+                            <img src="assets/images/photo4.jpg" alt="Shimna & Ronak 4" class="featured-img" loading="lazy">
+                        </div>
+                        
+                        <!-- Slide Indicators -->
+                        <div class="slideshow-indicators">
+                            <span class="indicator active" data-slide="0"></span>
+                            <span class="indicator" data-slide="1"></span>
+                            <span class="indicator" data-slide="2"></span>
+                            <span class="indicator" data-slide="3"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Gallery -->
+                <div class="gallery-grid" id="gallery-grid">
+                    <div class="gallery-item" data-index="0">
+                        <img src="assets/images/photo1.jpg" alt="Shimna & Ronak Photo 1" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="zoom-icon">🔍</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-index="1">
+                        <img src="assets/images/photo2.jpg" alt="Shimna & Ronak Photo 2" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="zoom-icon">🔍</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-index="2">
+                        <img src="assets/images/photo3.jpg" alt="Shimna & Ronak Photo 3" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="zoom-icon">🔍</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-index="3">
+                        <img src="assets/images/photo4.jpg" alt="Shimna & Ronak Photo 4" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="zoom-icon">🔍</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Section -->
+                <div class="upload-container glass-card">
+                    <h3>Add Your Moments</h3>
+                    <p>Share your favorite photos of us to be displayed in the gallery!</p>
+                    <label for="file-upload" class="upload-btn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                        </svg>
+                        Upload Photos
+                    </label>
+                    <input type="file" id="file-upload" accept="image/*" multiple style="display: none;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Wedding Details Section -->
+        <section class="details-section section-padding">
+            <div class="container">
+                <h2 class="section-title">Wedding Details</h2>
+                <div class="wedding-details-card glass-card">
+                    <div class="details-couple">
+                        <div class="couple-profile">
+                            <h3>Bride</h3>
+                            <p class="name">Shimna</p>
+                        </div>
+                        <div class="details-heart">❤️</div>
+                        <div class="couple-profile">
+                            <h3>Groom</h3>
+                            <p class="name">Ronak</p>
+                        </div>
+                    </div>
+                    
+                    <div class="details-divider"></div>
+                    
+                    <div class="details-info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">📅</div>
+                            <h4>Date</h4>
+                            <p>Sunday, August 30</p>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">⏰</div>
+                            <h4>Time</h4>
+                            <p>10:30 AM – 11:30 AM</p>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <h4>Venue</h4>
+                            <p>Sidra Auditorium,<br>Kizhisseri</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Venue Map Section -->
+        <section class="venue-section section-padding">
+            <div class="container">
+                <h2 class="section-title">The Venue</h2>
+                <div class="venue-container glass-card">
+                    <div class="map-wrapper">
+                        <!-- Embedded Google Map targeting Sidra Auditorium Kizhisseri -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3913.376880004944!2d75.9868779!3d11.2377227!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba645ab95825a07%3A0xc39f9b54e7d4db32!2sSidra%20Auditorium%20Kizhisseri!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="450" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Sidra Auditorium Location Map">
+                        </iframe>
+                    </div>
+                    <div class="venue-info">
+                        <h3>Sidra Auditorium</h3>
+                        <p class="venue-address">Kizhisseri, Malappuram District, Kerala</p>
+                        <div class="venue-actions">
+                            <a href="https://maps.app.goo.gl/yQszLp6P1Uf6eN9N6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open in Google Maps</a>
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=Sidra+Auditorium+Kizhisseri" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Get Directions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guest Wishes Section -->
+        <section class="wishes-section section-padding">
+            <div class="container">
+                <h2 class="section-title">Send Your Wishes</h2>
+                <div class="wishes-card glass-card">
+                    <form id="wishes-form" class="wishes-form">
+                        <div class="form-group">
+                            <label for="guest-name">Your Name</label>
+                            <input type="text" id="guest-name" placeholder="Enter your name" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="guest-message">Your Warm Message</label>
+                            <textarea id="guest-message" rows="4" placeholder="Write your congratulations and wishes..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-wishes-btn">
+                            <span>Send Wishes</span>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="margin-left: 8px; vertical-align: middle;">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 2.203 14.05 1.171 11.43 1.171c-5.455 0-9.877 4.368-9.882 9.801-.001 1.77.476 3.498 1.39 5.041l-1.01 3.693 3.823-.997c1.52.888 3.006 1.346 4.906 1.346z"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="wedding-footer">
+        <div class="footer-decor">
+            <span class="gold-line"></span>
+            <span class="decor-heart">❤️</span>
+            <span class="gold-line"></span>
+        </div>
+        <p class="footer-msg">Made with ❤️ for Shimna & Ronak</p>
+        <p class="footer-sub">See you on August 30</p>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox-modal">
+        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-nav lightbox-prev">&#10094;</div>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Enlarged photo">
+        </div>
+        <div class="lightbox-nav lightbox-next">&#10095;</div>
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>

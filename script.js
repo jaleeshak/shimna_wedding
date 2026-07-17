@@ -294,63 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // === UPLOAD PHOTOS IMPLEMENTATION ===
-    const fileUpload = document.getElementById('file-upload');
 
-    fileUpload.addEventListener('change', (e) => {
-        const files = Array.from(e.target.files);
-        if (files.length === 0) return;
-
-        files.forEach(file => {
-            if (!file.type.startsWith('image/')) return;
-
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                const newImgUrl = event.target.result;
-                
-                // 1. Add to gallery grid
-                const newIndex = document.querySelectorAll('.gallery-item').length;
-                const newItem = document.createElement('div');
-                newItem.className = 'gallery-item';
-                newItem.setAttribute('data-index', newIndex);
-                newItem.innerHTML = `
-                    <img src="${newImgUrl}" alt="User Uploaded Photo" loading="lazy">
-                    <div class="gallery-overlay">
-                        <span class="zoom-icon">🔍</span>
-                    </div>
-                `;
-                galleryGrid.appendChild(newItem);
-
-                // 2. Add to Featured Slideshow dynamically
-                const slideshowWrapper = document.querySelector('.slideshow-wrapper');
-                const indicatorsContainer = document.querySelector('.slideshow-indicators');
-                
-                // Add new slide
-                const newSlide = document.createElement('div');
-                newSlide.className = 'slide';
-                newSlide.innerHTML = `<img src="${newImgUrl}" alt="User Uploaded Slideshow" class="featured-img" loading="lazy">`;
-                slideshowWrapper.appendChild(newSlide);
-
-                // Add new indicator
-                const newIndIndex = indicatorsContainer.children.length;
-                const newIndicator = document.createElement('span');
-                newIndicator.className = 'indicator';
-                newIndicator.setAttribute('data-slide', newIndIndex);
-                newIndicator.addEventListener('click', () => {
-                    showSlide(newIndIndex);
-                    resetSlideshow();
-                });
-                indicatorsContainer.appendChild(newIndicator);
-
-                // Update references
-                updateGalleryImages();
-            };
-            reader.readAsDataURL(file);
-        });
-
-        // Reset input value to allow uploading same file again
-        fileUpload.value = '';
-    });
 
 
     // === WHATSAPP GUEST WISHES FORM ===

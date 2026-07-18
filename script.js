@@ -12,16 +12,18 @@ document.addEventListener('DOMContentLoaded', () => {
             bgMusic.pause();
             playIcon.style.display = 'block';
             pauseIcon.style.display = 'none';
+            isPlaying = false;
         } else {
             // Browsers block autoplay, so we play on user gesture
             bgMusic.play().then(() => {
                 playIcon.style.display = 'none';
                 pauseIcon.style.display = 'block';
+                isPlaying = true;
             }).catch(err => {
                 console.log("Audio play blocked: " + err);
+                isPlaying = false;
             });
         }
-        isPlaying = !isPlaying;
     }
 
     musicBtn.addEventListener('click', toggleMusic);
@@ -33,13 +35,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 isPlaying = true;
                 playIcon.style.display = 'none';
                 pauseIcon.style.display = 'block';
-            }).catch(() => {});
+            }).catch(() => {
+                isPlaying = false;
+            });
         }
         document.removeEventListener('click', startAudioOnInteraction);
         document.removeEventListener('scroll', startAudioOnInteraction);
+        document.removeEventListener('touchstart', startAudioOnInteraction);
     };
     document.addEventListener('click', startAudioOnInteraction);
     document.addEventListener('scroll', startAudioOnInteraction);
+    document.addEventListener('touchstart', startAudioOnInteraction);
 
 
     // === COUNTDOWN TIMER ===
